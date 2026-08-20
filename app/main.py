@@ -1,9 +1,10 @@
 from fastapi import FastAPI
 
+from config.config import settings
 from app.core.logging import configure_logging, get_logger
 from app.core.middleware import RequestLoggingMiddleware
 
-configure_logging(log_level="INFO")
+configure_logging(log_level=settings.log_level)
 logger = get_logger(__name__)
 
 app = FastAPI()
